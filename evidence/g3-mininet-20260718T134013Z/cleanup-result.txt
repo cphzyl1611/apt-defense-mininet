@@ -26,3 +26,9 @@ Unverified by this sandbox (requires a real terminal): confirm no stale
 bridge remains by running:
     sudo ovs-vsctl list-br
 Expected result: empty output (no bridges).
+
+=== MANUAL FINAL CLEANUP VERIFICATION ===
+2026-07-18T14:40:59+00:00
+--- OVS bridges ---
+--- Mininet processes ---
+--- Controller ports ---

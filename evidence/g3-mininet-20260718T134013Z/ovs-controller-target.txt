@@ -1,0 +1,2 @@
+$ ovs-vsctl get-controller s1
+tcp:127.0.0.1:6653

@@ -1,0 +1,5 @@
+$ ovs-ofctl -O OpenFlow10 dump-flows s1
+NXST_FLOW reply (xid=0x4):
+ cookie=0x20000000000000, duration=0.009s, table=0, n_packets=0, n_bytes=0, idle_timeout=5, idle_age=0, priority=1,arp,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:01 actions=output:1
+ cookie=0x20000000000000, duration=0.004s, table=0, n_packets=1, n_bytes=98, idle_timeout=5, idle_age=0, priority=1,ip,in_port=2,dl_src=00:00:00:00:00:02,dl_dst=00:00:00:00:00:01,nw_src=10.0.0.2,nw_dst=10.0.0.1 actions=output:1
+ cookie=0x20000000000000, duration=0.004s, table=0, n_packets=1, n_bytes=98, idle_timeout=5, idle_age=0, priority=1,ip,in_port=1,dl_src=00:00:00:00:00:01,dl_dst=00:00:00:00:00:02,nw_src=10.0.0.1,nw_dst=10.0.0.2 actions=output:2

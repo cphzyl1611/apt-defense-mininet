@@ -1,0 +1,18 @@
+$ ss -ltnp
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      128             127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=1042,fd=7))          
+LISTEN 0      128               0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1071,fd=3))           
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=980,fd=19))           
+LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=720,fd=14))
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=2297,fd=4))  
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=1915,fd=6))    
+LISTEN 0      2048              0.0.0.0:55000      0.0.0.0:*    users:(("python3",pid=1829,fd=47))       
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=1115,fd=622))         
+LISTEN 0      4096                    *:6653             *:*    users:(("java",pid=7927,fd=124))         
+LISTEN 0      5                       *:6655             *:*    users:(("java",pid=7927,fd=136))         
+LISTEN 0      100                     *:8080             *:*    users:(("java",pid=7927,fd=131))         
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*    users:(("java",pid=1115,fd=620))         
+LISTEN 0      128                 [::1]:631           [::]:*    users:(("cupsd",pid=1042,fd=6))          
+LISTEN 0      128                  [::]:22            [::]:*    users:(("sshd",pid=1071,fd=4))           
+LISTEN 0      4096   [::ffff:127.0.0.1]:6642             *:*    users:(("java",pid=7927,fd=67))          
+LISTEN 0      2048                 [::]:55000         [::]:*    users:(("python3",pid=1829,fd=49))       

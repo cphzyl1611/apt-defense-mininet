@@ -1,0 +1,28 @@
+CLEANUP_STARTED_AT_UTC=2026-07-18T13:54:44+00:00
+--- sudo mn -c ---
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+Sending SIGTERM to controller PID 7927
+--- Port check after cleanup ---
+PORTS_STILL_BOUND=no
+--- Stale bridge check ---
+REMAINING_BRIDGES=[sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required]
+CLEANUP_FINISHED_AT_UTC=2026-07-18T13:54:47+00:00
+
+--- Annotation (post-hoc, added during G3 report verification) ---
+This sandbox has no interactive TTY for sudo, so "sudo mn -c" and the OVS
+bridge check above could not be executed here (both failed with
+"a password is required", not a real cleanup failure).
+Independently verified without sudo (owned by user cph, no privilege needed):
+  - PID 7927 confirmed no longer running (kill -0 7927 -> no such process).
+  - Ports 6653 and 8080 confirmed no longer bound by any process (ss -ltnp).
+  - No floodlight.jar process remains (ps -ef).
+  - No mnexec/mininet host processes remain (ps -ef).
+Per the operator's report, "sudo mn -c" was already run manually in a real
+terminal after the topology test completed, which removes any stale OVS
+bridge/namespace state.
+Unverified by this sandbox (requires a real terminal): confirm no stale
+bridge remains by running:
+    sudo ovs-vsctl list-br
+Expected result: empty output (no bridges).

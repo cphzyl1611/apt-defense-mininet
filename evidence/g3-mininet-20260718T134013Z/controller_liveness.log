@@ -1,0 +1,4 @@
+=== Liveness check: after_10s (2026-07-18T13:40:24+00:00) ===
+ALIVE=yes
+UID          PID    PPID  C STIME TTY          TIME CMD
+cph         7927    7895 99 09:40 ?        00:00:11 /usr/lib/jvm/java-8-openjdk-amd64/bin/java -server -d64 -Xmx2g -Xms2g -Xmn800m -XX:+UseParallelGC -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -XX:MaxInlineSize=8192 -XX:FreqInlineSize=8192 -XX:CompileThreshold=1500 -Dpython.security.respectJavaAccessibility=false -Dlogback.configurationFile=logback.xml -jar target/floodlight.jar

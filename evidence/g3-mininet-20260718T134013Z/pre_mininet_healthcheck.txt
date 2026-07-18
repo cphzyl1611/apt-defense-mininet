@@ -1,0 +1,7 @@
+=== Pre-Mininet health check (2026-07-18T13:40:26+00:00) ===
+## Process
+UID          PID    PPID  C STIME TTY          TIME CMD
+cph         7927    7895 95 09:40 ?        00:00:11 /usr/lib/jvm/java-8-openjdk-amd64/bin/java -server -d64 -Xmx2g -Xms2g -Xmn800m -XX:+UseParallelGC -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -XX:MaxInlineSize=8192 -XX:FreqInlineSize=8192 -XX:CompileThreshold=1500 -Dpython.security.respectJavaAccessibility=false -Dlogback.configurationFile=logback.xml -jar target/floodlight.jar
+## Listening ports
+LISTEN 0      4096                    *:6653             *:*    users:(("java",pid=7927,fd=124))
+LISTEN 0      100                     *:8080             *:*    users:(("java",pid=7927,fd=131))

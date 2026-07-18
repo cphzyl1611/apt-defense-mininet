@@ -1,0 +1,18 @@
+_uuid               : 2981c541-3d29-43db-b9d5-8995f43acbc2
+connection_mode     : []
+controller_burst_limit: []
+controller_queue_size: []
+controller_rate_limit: []
+enable_async_messages: []
+external_ids        : {}
+inactivity_probe    : []
+is_connected        : true
+local_gateway       : []
+local_ip            : []
+local_netmask       : []
+max_backoff         : 1000
+other_config        : {}
+role                : master
+status              : {sec_since_connect="4", state=ACTIVE}
+target              : "tcp:127.0.0.1:6653"
+type                : []

@@ -1,0 +1,2 @@
+$ ovs-vsctl get Bridge s1 protocols
+[OpenFlow10]

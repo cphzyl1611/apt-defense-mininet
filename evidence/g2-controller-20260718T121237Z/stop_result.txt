@@ -1,0 +1,5 @@
+STOP_REQUESTED_AT_UTC=2026-07-18T12:18:47+00:00
+PID=12903
+CMDLINE=/usr/lib/jvm/java-8-openjdk-amd64/bin/java -server -d64 -Xmx2g -Xms2g -Xmn800m -XX:+UseParallelGC -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -XX:MaxInlineSize=8192 -XX:FreqInlineSize=8192 -XX:CompileThreshold=1500 -Dpython.security.respectJavaAccessibility=false -Dlogback.configurationFile=logback.xml -jar target/floodlight.jar 
+STOPPED_AT_UTC=2026-07-18T12:18:48+00:00
+FINAL_STATE=stopped

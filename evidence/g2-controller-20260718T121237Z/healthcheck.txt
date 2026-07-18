@@ -1,0 +1,32 @@
+RUN_ID=g2-controller-20260718T121237Z
+CHECKED_AT_UTC=2026-07-18T12:14:19+00:00
+PID=12903
+
+## Process
+UID          PID    PPID  C STIME TTY          TIME CMD
+cph        12903    1947  9 08:12 ?        00:00:09 /usr/lib/jvm/java-8-openjdk-amd64/bin/java -server -d64 -Xmx2g -Xms2g -Xmn800m -XX:+UseParallelGC -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -XX:MaxInlineSize=8192 -XX:FreqInlineSize=8192 -XX:CompileThreshold=1500 -Dpython.security.respectJavaAccessibility=false -Dlogback.configurationFile=logback.xml -jar target/floodlight.jar
+
+## Listening ports (all)
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                           
+LISTEN 0      4096        127.0.0.53%lo:53         0.0.0.0:*                                     
+LISTEN 0      128             127.0.0.1:631        0.0.0.0:*                                     
+LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*                                     
+LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*                                     
+LISTEN 0      2048              0.0.0.0:55000      0.0.0.0:*                                     
+LISTEN 0      128               0.0.0.0:22         0.0.0.0:*                                     
+LISTEN 0      511               0.0.0.0:443        0.0.0.0:*                                     
+LISTEN 0      100                     *:8080             *:*    users:(("java",pid=12903,fd=131))
+LISTEN 0      4096   [::ffff:127.0.0.1]:6642             *:*    users:(("java",pid=12903,fd=67)) 
+LISTEN 0      4096                    *:6653             *:*    users:(("java",pid=12903,fd=124))
+LISTEN 0      5                       *:6655             *:*    users:(("java",pid=12903,fd=136))
+LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*                                     
+LISTEN 0      2048                 [::]:55000         [::]:*                                     
+LISTEN 0      128                  [::]:22            [::]:*                                     
+LISTEN 0      4096   [::ffff:127.0.0.1]:9300             *:*                                     
+LISTEN 0      128                 [::1]:631           [::]:*                                     
+
+## OpenFlow listener check (expected port 6653, from released floodlightdefault.properties)
+LISTEN 0      4096                    *:6653             *:*    users:(("java",pid=12903,fd=124))
+
+## REST/API listener check (expected port 8080, from released floodlightdefault.properties)
+LISTEN 0      100                     *:8080             *:*    users:(("java",pid=12903,fd=131))

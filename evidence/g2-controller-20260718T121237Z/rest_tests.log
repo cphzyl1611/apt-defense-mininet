@@ -1,0 +1,20 @@
+## REST endpoint tests
+Endpoints verified against source: net/floodlightcontroller/core/web/CoreWebRoutable.java (basePath=/wm/core)
+--- /wm/core/health/json ---
+URL=http://127.0.0.1:8080/wm/core/health/json
+TIMESTAMP_UTC=2026-07-18T12:14:19+00:00
+{"healthy":true}
+HTTP_STATUS=200
+
+--- /wm/core/memory/json ---
+URL=http://127.0.0.1:8080/wm/core/memory/json
+TIMESTAMP_UTC=2026-07-18T12:14:19+00:00
+{"total":2042626048,"free":1703483344}
+HTTP_STATUS=200
+
+--- /wm/core/controller/switches/json ---
+URL=http://127.0.0.1:8080/wm/core/controller/switches/json
+TIMESTAMP_UTC=2026-07-18T12:14:19+00:00
+[]
+HTTP_STATUS=200
+

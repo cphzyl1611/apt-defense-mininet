@@ -1,0 +1,29 @@
+Buildfile: /home/cph/apt-defense-mininet/controller/fresco-adapted/build.xml
+
+init:
+    [mkdir] Created dir: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/bin
+    [mkdir] Created dir: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/bin-test
+    [mkdir] Created dir: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/lib
+    [mkdir] Created dir: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/test
+
+compile:
+    [javac] Compiling 584 source files to /home/cph/apt-defense-mininet/controller/fresco-adapted/target/bin
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 1.7
+    [javac] Note: Some input files use or override a deprecated API.
+    [javac] Note: Recompile with -Xlint:deprecation for details.
+    [javac] Note: Some input files use unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+    [javac] 1 warning
+     [copy] Copying 54 files to /home/cph/apt-defense-mininet/controller/fresco-adapted/target/bin
+
+compile-test:
+    [javac] Compiling 90 source files to /home/cph/apt-defense-mininet/controller/fresco-adapted/target/bin-test
+    [javac] warning: [options] bootstrap class path not set in conjunction with -source 1.7
+    [javac] 1 warning
+
+dist:
+      [jar] Building jar: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/floodlight.jar
+      [jar] Building jar: /home/cph/apt-defense-mininet/controller/fresco-adapted/target/floodlight-test.jar
+
+BUILD SUCCESSFUL
+Total time: 9 seconds

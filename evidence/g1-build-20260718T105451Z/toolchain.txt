@@ -1,0 +1,32 @@
+RUN_ID=g1-build-20260718T105451Z
+STARTED_AT_UTC=2026-07-18T10:54:51+00:00
+SOURCE_DIR=/home/cph/apt-defense-mininet/controller/fresco-adapted
+SOURCE_COMMIT=fedbe41838ff7e7f81766b8295c1fd252fce637a
+JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+
+=== Java runtime ===
+openjdk version "1.8.0_492"
+OpenJDK Runtime Environment (build 1.8.0_492-8u492-ga~us2-0ubuntu1~22.04.1-b09)
+OpenJDK 64-Bit Server VM (build 25.492-b09, mixed mode)
+
+=== Java compiler ===
+javac 1.8.0_492
+
+=== Ant ===
+Apache Ant(TM) version 1.10.12 compiled on January 17 1970
+
+=== Maven ===
+[1mApache Maven 3.6.3[m
+Maven home: /usr/share/maven
+Java version: 1.8.0_492, vendor: Private Build, runtime: /usr/lib/jvm/java-8-openjdk-amd64/jre
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.8.0-124-generic", arch: "amd64", family: "unix"
+
+=== Proxy environment ===
+no_proxy=localhost,127.0.0.1,::1,.local,192.168.93.0/24,10.0.0.0/8,172.16.0.0/12
+https_proxy=http://192.168.93.1:39683
+NO_PROXY=localhost,127.0.0.1,::1,.local,192.168.93.0/24,10.0.0.0/8,172.16.0.0/12
+HTTPS_PROXY=http://192.168.93.1:39683
+HTTP_PROXY=http://192.168.93.1:39683
+http_proxy=http://192.168.93.1:39683
+ALL_PROXY=socks5://192.168.93.1:39683

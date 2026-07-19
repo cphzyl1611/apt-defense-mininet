@@ -1,0 +1,2 @@
+$ ovs-ofctl -O OpenFlow10 dump-flows s1
+NXST_FLOW reply (xid=0x4):

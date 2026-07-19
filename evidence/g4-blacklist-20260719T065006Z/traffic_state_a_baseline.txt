@@ -1,0 +1,24 @@
+STATE=a (baseline)
+TIMESTAMP_UTC=2026-07-19T06:51:48Z
+=== h1 (10.0.0.1) -> h2 (10.0.0.2) ===
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=10.1 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.849 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=0.046 ms
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2017ms
+rtt min/avg/max/mdev = 0.046/3.669/10.114/4.568 ms
+
+LOSS_SUMMARY: 3 packets transmitted, 3 received, 0% packet loss, time 2017ms
+=== h2 (10.0.0.2) -> h1 (10.0.0.1) ===
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.026 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.079 ms
+64 bytes from 10.0.0.1: icmp_seq=3 ttl=64 time=0.076 ms
+
+--- 10.0.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2044ms
+rtt min/avg/max/mdev = 0.026/0.060/0.079/0.024 ms
+
+LOSS_SUMMARY: 3 packets transmitted, 3 received, 0% packet loss, time 2044ms

@@ -1,0 +1,37 @@
+$ ovs-vsctl show
+11a8df71-b1c8-4403-961d-8c7fe0cd4949
+    Bridge s1
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port s1-eth1
+            Interface s1-eth1
+        Port s1
+            Interface s1
+                type: internal
+        Port s1-eth2
+            Interface s1-eth2
+    ovs_version: "2.17.9"
+
+$ ovs-vsctl get-controller s1
+tcp:127.0.0.1:6653
+
+$ ovs-vsctl list Controller
+_uuid               : 2a423531-0257-4ec2-8bce-4ec1b98c6c4e
+connection_mode     : []
+controller_burst_limit: []
+controller_queue_size: []
+controller_rate_limit: []
+enable_async_messages: []
+external_ids        : {}
+inactivity_probe    : []
+is_connected        : true
+local_gateway       : []
+local_ip            : []
+local_netmask       : []
+max_backoff         : 1000
+other_config        : {}
+role                : master
+status              : {sec_since_connect="4", state=ACTIVE}
+target              : "tcp:127.0.0.1:6653"
+type                : []

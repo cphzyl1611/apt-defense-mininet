@@ -1,0 +1,7 @@
+--- upstream ---
+--- adaptation worktree (tracked files only) ---
+?? target/
+--- note: fresco_apps/enable/blacklist.fre is expected as an
+    untracked file while State B is active; it is an unmodified
+    copy of the released fresco_apps/blacklist.fre (see
+    application_audit.txt for hash comparison), not a source edit.

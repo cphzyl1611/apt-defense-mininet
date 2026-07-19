@@ -1,0 +1,370 @@
+2026-07-19 01:50:31.412 INFO  [n.f.c.m.FloodlightModuleLoader] Loading modules from src/main/resources/floodlightdefault.properties
+2026-07-19 01:50:31.509 WARN  [n.f.r.RestApiServer] HTTPS disabled; HTTPS will not be used to connect to the REST API.
+2026-07-19 01:50:31.509 WARN  [n.f.r.RestApiServer] HTTP enabled; Allowing unsecure access to REST API on port 8080.
+2026-07-19 01:50:31.705 ERROR [o.s.s.i.c.DelegatingCCProvider] Failed to initialize provider org.sdnplatform.sync.internal.config.SyncStoreCCProvider
+org.sdnplatform.sync.error.PersistException: Could not initialize persistent storage
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.<init>(JavaDBStorageEngine.java:102) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.StoreRegistry.register(StoreRegistry.java:114) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.SyncManager.registerPersistentStore(SyncManager.java:183) [floodlight.jar:na]
+	at org.sdnplatform.sync.internal.config.SyncStoreCCProvider.init(SyncStoreCCProvider.java:85) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.config.DelegatingCCProvider.init(DelegatingCCProvider.java:37) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.SyncManager.init(SyncManager.java:487) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.initModules(FloodlightModuleLoader.java:460) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.loadModulesFromList(FloodlightModuleLoader.java:295) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.loadModulesFromConfig(FloodlightModuleLoader.java:235) [floodlight.jar:na]
+	at net.floodlightcontroller.core.Main.main(Main.java:61) [floodlight.jar:na]
+Caused by: java.sql.SQLException: Failed to create database '/var/lib/floodlight/SyncDB', see the next exception for details.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.newEmbedSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.seeNextException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.createDatabase(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection30.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection40.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.Driver40.getNewEmbedConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.InternalDriver.connect(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedDataSource.getConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection.openRealConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection40.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.Driver40.getNewPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource.createPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource.getPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.getConnection(JavaDBStorageEngine.java:365) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.initTable(JavaDBStorageEngine.java:372) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.<init>(JavaDBStorageEngine.java:100) ~[floodlight.jar:na]
+	... 9 common frames omitted
+Caused by: org.apache.derby.impl.jdbc.EmbedSQLException: Failed to create database '/var/lib/floodlight/SyncDB', see the next exception for details.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.wrapArgsForTransportAcrossDRDA(Unknown Source) ~[floodlight.jar:na]
+	... 28 common frames omitted
+Caused by: org.apache.derby.impl.jdbc.EmbedSQLException: Directory /var/lib/floodlight/SyncDB cannot be created.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.wrapArgsForTransportAcrossDRDA(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.generateCsSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.TransactionResourceImpl.wrapInSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.TransactionResourceImpl.handleException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.handleException(Unknown Source) ~[floodlight.jar:na]
+	... 25 common frames omitted
+Caused by: org.apache.derby.iapi.error.StandardException: Directory /var/lib/floodlight/SyncDB cannot be created.
+	at org.apache.derby.iapi.error.StandardException.newException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.StorageFactoryService$9.run(Unknown Source) ~[floodlight.jar:na]
+	at java.security.AccessController.doPrivileged(Native Method) ~[na:1.8.0_492]
+	at org.apache.derby.impl.services.monitor.StorageFactoryService.createServiceRoot(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.BaseMonitor.bootService(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.BaseMonitor.createPersistentService(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.iapi.services.monitor.Monitor.createPersistentService(Unknown Source) ~[floodlight.jar:na]
+	... 25 common frames omitted
+2026-07-19 01:50:31.711 WARN  [n.f.c.i.OFSwitchManager] SSL disabled. Using unsecure connections between Floodlight and switches.
+2026-07-19 01:50:31.711 INFO  [n.f.c.i.OFSwitchManager] Clear switch flow tables on initial handshake as master: TRUE
+2026-07-19 01:50:31.711 INFO  [n.f.c.i.OFSwitchManager] Clear switch flow tables on each transition to master: TRUE
+2026-07-19 01:50:31.711 INFO  [n.f.c.i.OFSwitchManager] Setting 0x1 as the default max tables to receive table-miss flow
+2026-07-19 01:50:31.715 INFO  [n.f.c.i.OFSwitchManager] Setting max tables to receive table-miss flow to 0x1 for DPID 00:00:00:00:00:00:00:01
+2026-07-19 01:50:31.715 INFO  [n.f.c.i.OFSwitchManager] Setting max tables to receive table-miss flow to 0x1 for DPID 00:00:00:00:00:00:00:02
+2026-07-19 01:50:31.738 INFO  [n.f.c.i.OFSwitchManager] Computed OpenFlow version bitmap as [62]
+2026-07-19 01:50:31.739 INFO  [n.f.c.i.Controller] OpenFlow port set to 6653
+2026-07-19 01:50:31.739 INFO  [n.f.c.i.Controller] Number of worker threads set to 16
+2026-07-19 01:50:31.740 INFO  [n.f.c.i.Controller] Controller role set to ACTIVE
+2026-07-19 01:50:31.753 INFO  [n.f.l.i.LinkDiscoveryManager] Link latency history set to 10 LLDP data points
+2026-07-19 01:50:31.754 INFO  [n.f.l.i.LinkDiscoveryManager] Latency update threshold set to +/-0.5 (50.0%) of rolling historical average
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Default hard timeout not configured. Using 0.
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Default idle timeout not configured. Using 5.
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Default priority not configured. Using 1.
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Default flags will be empty.
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Default flow matches set to: VLAN=true, MAC=true, IP=true, TPPT=true
+2026-07-19 01:50:31.758 INFO  [n.f.f.Forwarding] Not flooding ARP packets. ARP flows will be inserted for known destinations
+2026-07-19 01:50:31.758 INFO  [n.f.s.StatisticsCollector] Statistics collection disabled
+2026-07-19 01:50:31.758 INFO  [n.f.s.StatisticsCollector] Port statistics collection interval set to 10s
+2026-07-19 01:50:31.786 INFO  [o.s.s.i.c.FallbackCCProvider] Cluster not yet configured; using fallback local configuration
+2026-07-19 01:50:31.786 INFO  [o.s.s.i.SyncManager] [32767] Updating sync configuration ClusterConfig [allNodes={32767=Node [hostname=localhost, port=6642, nodeId=32767, domainId=32767]}, authScheme=CHALLENGE_RESPONSE, keyStorePath=/etc/floodlight/auth_credentials.jceks, keyStorePassword is unset]
+2026-07-19 01:50:31.880 INFO  [o.s.s.i.r.RPCService] Listening for internal floodlight RPC on localhost/127.0.0.1:6642
+2026-07-19 01:50:31.893 INFO  [n.f.c.i.OFSwitchManager] Listening for switch connections on /0.0.0.0:6653
+2026-07-19 01:50:31.897 INFO  [n.f.l.i.LinkDiscoveryManager] Setting autoportfast feature to OFF
+2026-07-19 01:50:32.0 INFO  [o.r.C.I.Server] Starting the Simple [HTTP/1.1] server on port 8080
+2026-07-19 01:50:32.1 INFO  [org.restlet] Starting net.floodlightcontroller.restserver.RestApiServer$RestApplication application
+2026-07-19 01:50:32.23 DEBUG [org.restlet] By default, an application should be attached to a parent component in order to let application's outbound root handle calls properly.
+2026-07-19 01:50:33.143 INFO  [n.f.j.JythonServer] Starting DebugServer on :6655
+2026-07-19 01:50:42.894 DEBUG [LogService] Processing request to: "http://127.0.0.1:8080/wm/core/health/json"
+2026-07-19 01:50:42.895 DEBUG [o.r.C.ServerRouter] Default virtual host selected
+2026-07-19 01:50:42.895 DEBUG [o.r.C.ServerRouter] Base URI: "http://127.0.0.1:8080". Remaining part: "/wm/core/health/json"
+2026-07-19 01:50:42.895 DEBUG [o.r.VirtualHost] Selected route: "" -> net.floodlightcontroller.restserver.RestApiServer$RestApplication@6a55299e
+2026-07-19 01:50:42.896 DEBUG [org.restlet] Selected route: "/wm/core" -> org.restlet.routing.Router@5b202a3a
+2026-07-19 01:50:42.896 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core". New remaining part: "/health/json"
+2026-07-19 01:50:42.897 DEBUG [org.restlet] Selected route: "/health/json" -> Finder for HealthCheckResource
+2026-07-19 01:50:42.897 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core/health/json". No remaining part to match
+2026-07-19 01:50:42.903 DEBUG [org.restlet] Score of annotation "MethodAnnotationInfo [javaMethod: public net.floodlightcontroller.core.web.HealthCheckResource$HealthCheckInfo net.floodlightcontroller.core.web.HealthCheckResource.healthCheck(), javaClass: class net.floodlightcontroller.core.web.HealthCheckResource, restletMethod: GET, input: json, value: json, output: json, query: null]"= 0.5
+2026-07-19 01:50:42.903 DEBUG [org.restlet] Total score of variant "[application/json]"= 0.04191667
+2026-07-19 01:50:42.903 DEBUG [org.restlet] Converter selected for HealthCheckInfo: JacksonConverter
+2026-07-19 01:50:42.905 INFO  [LogService] 2026-07-19	01:50:42	127.0.0.1	-	-	8080	GET	/wm/core/health/json	-	200	-	0	10	http://127.0.0.1:8080	curl/7.81.0	-
+2026-07-19 01:50:46.901 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:50:49.127 INFO  [n.f.c.i.OFChannelHandler] New switch connection from /127.0.0.1:52880
+2026-07-19 01:50:49.140 INFO  [n.f.c.i.OFChannelHandler] [[? from 127.0.0.1:52880]] Disconnected connection
+2026-07-19 01:50:49.467 INFO  [n.f.c.i.OFChannelHandler] New switch connection from /127.0.0.1:52896
+2026-07-19 01:50:49.480 INFO  [n.f.c.i.OFChannelHandler] Negotiated down to switch OpenFlow version of OF_10 for /127.0.0.1:52896 using lesser hello header algorithm.
+2026-07-19 01:50:49.520 INFO  [n.f.c.i.OFSwitchHandshakeHandler] Switch OFSwitch DPID[00:00:00:00:00:00:00:01] bound to class class net.floodlightcontroller.core.internal.OFSwitch, description SwitchDescription [manufacturerDescription=Nicira, Inc., hardwareDescription=Open vSwitch, softwareDescription=2.17.9, serialNumber=None, datapathDescription=s1]
+2026-07-19 01:50:49.527 INFO  [n.f.c.i.OFSwitchHandshakeHandler] Clearing flow tables of 00:00:00:00:00:00:00:01 on upcoming transition to MASTER.
+2026-07-19 01:50:49.532 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 connected.
+2026-07-19 01:50:54.490 DEBUG [LogService] Processing request to: "http://127.0.0.1:8080/wm/core/controller/switches/json"
+2026-07-19 01:50:54.490 DEBUG [o.r.C.ServerRouter] Default virtual host selected
+2026-07-19 01:50:54.490 DEBUG [o.r.C.ServerRouter] Base URI: "http://127.0.0.1:8080". Remaining part: "/wm/core/controller/switches/json"
+2026-07-19 01:50:54.490 DEBUG [o.r.VirtualHost] Selected route: "" -> net.floodlightcontroller.restserver.RestApiServer$RestApplication@6a55299e
+2026-07-19 01:50:54.491 DEBUG [org.restlet] Selected route: "/wm/core" -> org.restlet.routing.Router@5b202a3a
+2026-07-19 01:50:54.491 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core". New remaining part: "/controller/switches/json"
+2026-07-19 01:50:54.491 DEBUG [org.restlet] Selected route: "/controller/switches/json" -> Finder for ControllerSwitchesResource
+2026-07-19 01:50:54.491 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core/controller/switches/json". No remaining part to match
+2026-07-19 01:50:54.493 DEBUG [org.restlet] Score of annotation "MethodAnnotationInfo [javaMethod: public java.util.Set net.floodlightcontroller.core.web.ControllerSwitchesResource.retrieve(), javaClass: class net.floodlightcontroller.core.web.ControllerSwitchesResource, restletMethod: GET, input: json, value: json, output: json, query: null]"= 0.5
+2026-07-19 01:50:54.493 DEBUG [org.restlet] Total score of variant "[application/json]"= 0.04191667
+2026-07-19 01:50:54.494 DEBUG [org.restlet] Converter selected for HashSet: JacksonConverter
+2026-07-19 01:50:54.494 INFO  [LogService] 2026-07-19	01:50:54	127.0.0.1	-	-	8080	GET	/wm/core/controller/switches/json	-	200	-	-	4	http://127.0.0.1:8080	Python-urllib/3.10	-
+2026-07-19 01:50:58.582 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 port s1-eth1 changed: DELETE
+2026-07-19 01:50:58.593 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 port s1-eth2 changed: DELETE
+2026-07-19 01:50:58.622 INFO  [n.f.c.i.OFChannelHandler] [[00:00:00:00:00:00:00:01 from 127.0.0.1:52896]] Disconnected connection
+2026-07-19 01:50:58.623 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 disconnected.
+2026-07-19 01:50:58.924 INFO  [n.f.d.i.Device] updateAttachmentPoint: ap [AttachmentPoint [sw=00:00:00:00:00:00:00:01, port=1, activeSince=Sun Jul 19 01:50:49 EDT 2026, lastSeen=Sun Jul 19 01:50:55 EDT 2026]]  newmap null 
+2026-07-19 01:50:58.925 INFO  [n.f.d.i.Device] updateAttachmentPoint: ap [AttachmentPoint [sw=00:00:00:00:00:00:00:01, port=2, activeSince=Sun Jul 19 01:50:50 EDT 2026, lastSeen=Sun Jul 19 01:50:55 EDT 2026]]  newmap null 
+2026-07-19 01:51:01.904 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:51:16.907 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:51:31.914 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:51:46.918 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:52:01.922 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:52:16.925 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:52:31.929 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:52:46.932 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:53:01.935 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:53:16.939 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:53:31.943 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:53:46.948 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:54:01.951 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:54:16.954 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:54:31.957 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:54:46.960 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:55:01.963 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:55:16.966 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:55:31.969 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:55:46.972 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:56:01.975 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:56:16.979 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 01:56:31.981 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:00:25.686 INFO  [n.f.c.m.FloodlightModuleLoader] Loading modules from src/main/resources/floodlightdefault.properties
+2026-07-19 02:00:25.783 WARN  [n.f.r.RestApiServer] HTTPS disabled; HTTPS will not be used to connect to the REST API.
+2026-07-19 02:00:25.783 WARN  [n.f.r.RestApiServer] HTTP enabled; Allowing unsecure access to REST API on port 8080.
+2026-07-19 02:00:25.993 ERROR [o.s.s.i.c.DelegatingCCProvider] Failed to initialize provider org.sdnplatform.sync.internal.config.SyncStoreCCProvider
+org.sdnplatform.sync.error.PersistException: Could not initialize persistent storage
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.<init>(JavaDBStorageEngine.java:102) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.StoreRegistry.register(StoreRegistry.java:114) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.SyncManager.registerPersistentStore(SyncManager.java:183) [floodlight.jar:na]
+	at org.sdnplatform.sync.internal.config.SyncStoreCCProvider.init(SyncStoreCCProvider.java:85) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.config.DelegatingCCProvider.init(DelegatingCCProvider.java:37) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.SyncManager.init(SyncManager.java:487) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.initModules(FloodlightModuleLoader.java:460) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.loadModulesFromList(FloodlightModuleLoader.java:295) [floodlight.jar:na]
+	at net.floodlightcontroller.core.module.FloodlightModuleLoader.loadModulesFromConfig(FloodlightModuleLoader.java:235) [floodlight.jar:na]
+	at net.floodlightcontroller.core.Main.main(Main.java:61) [floodlight.jar:na]
+Caused by: java.sql.SQLException: Failed to create database '/var/lib/floodlight/SyncDB', see the next exception for details.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.newEmbedSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.seeNextException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.createDatabase(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection30.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection40.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.Driver40.getNewEmbedConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.InternalDriver.connect(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedDataSource.getConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection.openRealConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbedPooledConnection40.<init>(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.Driver40.getNewPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource.createPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.jdbc.EmbeddedConnectionPoolDataSource.getPooledConnection(Unknown Source) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.getConnection(JavaDBStorageEngine.java:365) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.initTable(JavaDBStorageEngine.java:372) ~[floodlight.jar:na]
+	at org.sdnplatform.sync.internal.store.JavaDBStorageEngine.<init>(JavaDBStorageEngine.java:100) ~[floodlight.jar:na]
+	... 9 common frames omitted
+Caused by: org.apache.derby.impl.jdbc.EmbedSQLException: Failed to create database '/var/lib/floodlight/SyncDB', see the next exception for details.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.wrapArgsForTransportAcrossDRDA(Unknown Source) ~[floodlight.jar:na]
+	... 28 common frames omitted
+Caused by: org.apache.derby.impl.jdbc.EmbedSQLException: Directory /var/lib/floodlight/SyncDB cannot be created.
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.wrapArgsForTransportAcrossDRDA(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.SQLExceptionFactory40.getSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.Util.generateCsSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.TransactionResourceImpl.wrapInSQLException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.TransactionResourceImpl.handleException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.jdbc.EmbedConnection.handleException(Unknown Source) ~[floodlight.jar:na]
+	... 25 common frames omitted
+Caused by: org.apache.derby.iapi.error.StandardException: Directory /var/lib/floodlight/SyncDB cannot be created.
+	at org.apache.derby.iapi.error.StandardException.newException(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.StorageFactoryService$9.run(Unknown Source) ~[floodlight.jar:na]
+	at java.security.AccessController.doPrivileged(Native Method) ~[na:1.8.0_492]
+	at org.apache.derby.impl.services.monitor.StorageFactoryService.createServiceRoot(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.BaseMonitor.bootService(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.impl.services.monitor.BaseMonitor.createPersistentService(Unknown Source) ~[floodlight.jar:na]
+	at org.apache.derby.iapi.services.monitor.Monitor.createPersistentService(Unknown Source) ~[floodlight.jar:na]
+	... 25 common frames omitted
+2026-07-19 02:00:25.998 WARN  [n.f.c.i.OFSwitchManager] SSL disabled. Using unsecure connections between Floodlight and switches.
+2026-07-19 02:00:25.998 INFO  [n.f.c.i.OFSwitchManager] Clear switch flow tables on initial handshake as master: TRUE
+2026-07-19 02:00:25.998 INFO  [n.f.c.i.OFSwitchManager] Clear switch flow tables on each transition to master: TRUE
+2026-07-19 02:00:25.998 INFO  [n.f.c.i.OFSwitchManager] Setting 0x1 as the default max tables to receive table-miss flow
+2026-07-19 02:00:26.1 INFO  [n.f.c.i.OFSwitchManager] Setting max tables to receive table-miss flow to 0x1 for DPID 00:00:00:00:00:00:00:01
+2026-07-19 02:00:26.1 INFO  [n.f.c.i.OFSwitchManager] Setting max tables to receive table-miss flow to 0x1 for DPID 00:00:00:00:00:00:00:02
+2026-07-19 02:00:26.26 INFO  [n.f.c.i.OFSwitchManager] Computed OpenFlow version bitmap as [62]
+2026-07-19 02:00:26.26 INFO  [n.f.c.i.Controller] OpenFlow port set to 6653
+2026-07-19 02:00:26.26 INFO  [n.f.c.i.Controller] Number of worker threads set to 16
+2026-07-19 02:00:26.27 INFO  [n.f.c.i.Controller] Controller role set to ACTIVE
+2026-07-19 02:00:26.40 INFO  [n.f.l.i.LinkDiscoveryManager] Link latency history set to 10 LLDP data points
+2026-07-19 02:00:26.41 INFO  [n.f.l.i.LinkDiscoveryManager] Latency update threshold set to +/-0.5 (50.0%) of rolling historical average
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Default hard timeout not configured. Using 0.
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Default idle timeout not configured. Using 5.
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Default priority not configured. Using 1.
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Default flags will be empty.
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Default flow matches set to: VLAN=true, MAC=true, IP=true, TPPT=true
+2026-07-19 02:00:26.45 INFO  [n.f.f.Forwarding] Not flooding ARP packets. ARP flows will be inserted for known destinations
+2026-07-19 02:00:26.45 INFO  [n.f.s.StatisticsCollector] Statistics collection disabled
+2026-07-19 02:00:26.45 INFO  [n.f.s.StatisticsCollector] Port statistics collection interval set to 10s
+2026-07-19 02:00:26.75 INFO  [o.s.s.i.c.FallbackCCProvider] Cluster not yet configured; using fallback local configuration
+2026-07-19 02:00:26.75 INFO  [o.s.s.i.SyncManager] [32767] Updating sync configuration ClusterConfig [allNodes={32767=Node [hostname=localhost, port=6642, nodeId=32767, domainId=32767]}, authScheme=CHALLENGE_RESPONSE, keyStorePath=/etc/floodlight/auth_credentials.jceks, keyStorePassword is unset]
+2026-07-19 02:00:26.182 INFO  [o.s.s.i.r.RPCService] Listening for internal floodlight RPC on localhost/127.0.0.1:6642
+2026-07-19 02:00:26.192 INFO  [n.f.c.i.OFSwitchManager] Listening for switch connections on /0.0.0.0:6653
+2026-07-19 02:00:26.217 INFO  [e.f.c.FP_FloodlightRTE] Loading Fresco Scripts: The name of the script is blacklist
+The number of modules in the script is 3
+The 1th module:
+The name of the module is FM_flow_sourceIP
+The event of the module is INCOMMING_FLOW
+No parameter for this module.No input for this module.The 2th module:
+The name of the module is FM_match_ip
+The event of the module is PUSH
+The 1th parameter is 10.0.0.2
+The 1th input is 1:1:1
+The 3th module:
+The name of the module is FM_drop_flow
+The event of the module is PUSH
+No parameter for this module.The 1th input is 1:2:1
+
+2026-07-19 02:00:26.218 INFO  [e.f.c.FP_FloodlightRTE] Loading edu.frescoplus.module.FM_flow_sourceIP Module in the Floodlight controller.
+[FRESCO] Add Module FM_flow_sourceIP to App blacklist
+2026-07-19 02:00:26.219 INFO  [e.f.c.FP_FloodlightRTE] Loading edu.frescoplus.module.FM_match_ip Module in the Floodlight controller.
+[FRESCO] Add Module FM_match_ip to App blacklist
+2026-07-19 02:00:26.224 INFO  [e.f.c.FP_FloodlightRTE] Loading edu.frescoplus.module.FM_drop_flow Module in the Floodlight controller.
+[FRESCO] Add Module FM_drop_flow to App blacklist
+2026-07-19 02:00:26.224 INFO  [n.f.l.i.LinkDiscoveryManager] Setting autoportfast feature to OFF
+2026-07-19 02:00:26.331 INFO  [o.r.C.I.Server] Starting the Simple [HTTP/1.1] server on port 8080
+2026-07-19 02:00:26.331 INFO  [org.restlet] Starting net.floodlightcontroller.restserver.RestApiServer$RestApplication application
+2026-07-19 02:00:26.345 DEBUG [org.restlet] By default, an application should be attached to a parent component in order to let application's outbound root handle calls properly.
+2026-07-19 02:00:27.541 INFO  [n.f.j.JythonServer] Starting DebugServer on :6655
+2026-07-19 02:00:37.179 DEBUG [LogService] Processing request to: "http://127.0.0.1:8080/wm/core/health/json"
+2026-07-19 02:00:37.179 DEBUG [o.r.C.ServerRouter] Default virtual host selected
+2026-07-19 02:00:37.179 DEBUG [o.r.C.ServerRouter] Base URI: "http://127.0.0.1:8080". Remaining part: "/wm/core/health/json"
+2026-07-19 02:00:37.179 DEBUG [o.r.VirtualHost] Selected route: "" -> net.floodlightcontroller.restserver.RestApiServer$RestApplication@7862f56
+2026-07-19 02:00:37.181 DEBUG [org.restlet] Selected route: "/wm/core" -> org.restlet.routing.Router@3016fd5e
+2026-07-19 02:00:37.182 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core". New remaining part: "/health/json"
+2026-07-19 02:00:37.182 DEBUG [org.restlet] Selected route: "/health/json" -> Finder for HealthCheckResource
+2026-07-19 02:00:37.182 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core/health/json". No remaining part to match
+2026-07-19 02:00:37.191 DEBUG [org.restlet] Score of annotation "MethodAnnotationInfo [javaMethod: public net.floodlightcontroller.core.web.HealthCheckResource$HealthCheckInfo net.floodlightcontroller.core.web.HealthCheckResource.healthCheck(), javaClass: class net.floodlightcontroller.core.web.HealthCheckResource, restletMethod: GET, input: json, value: json, output: json, query: null]"= 0.5
+2026-07-19 02:00:37.191 DEBUG [org.restlet] Total score of variant "[application/json]"= 0.04191667
+2026-07-19 02:00:37.192 DEBUG [org.restlet] Converter selected for HealthCheckInfo: JacksonConverter
+2026-07-19 02:00:37.194 INFO  [LogService] 2026-07-19	02:00:37	127.0.0.1	-	-	8080	GET	/wm/core/health/json	-	200	-	0	15	http://127.0.0.1:8080	curl/7.81.0	-
+2026-07-19 02:00:41.234 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:00:56.239 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:01:11.242 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:01:26.246 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:01:41.249 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:01:56.253 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:02:11.259 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:02:26.262 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:02:41.265 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:02:56.269 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:03:11.274 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:03:26.278 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:03:41.281 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:03:56.285 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:04:11.287 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:04:26.292 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:04:41.295 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:04:56.298 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:05:11.301 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:05:26.304 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:05:41.306 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:05:56.310 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:06:11.313 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:06:26.316 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:06:41.319 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:06:56.322 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:07:11.324 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:07:26.327 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:07:41.330 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:07:56.333 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:08:11.336 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:08:22.435 INFO  [n.f.c.i.OFChannelHandler] New switch connection from /127.0.0.1:50626
+2026-07-19 02:08:22.445 INFO  [n.f.c.i.OFChannelHandler] [[? from 127.0.0.1:50626]] Disconnected connection
+2026-07-19 02:08:22.680 INFO  [n.f.c.i.OFChannelHandler] New switch connection from /127.0.0.1:50642
+2026-07-19 02:08:22.689 INFO  [n.f.c.i.OFChannelHandler] Negotiated down to switch OpenFlow version of OF_10 for /127.0.0.1:50642 using lesser hello header algorithm.
+2026-07-19 02:08:22.715 INFO  [n.f.c.i.OFSwitchHandshakeHandler] Switch OFSwitch DPID[00:00:00:00:00:00:00:01] bound to class class net.floodlightcontroller.core.internal.OFSwitch, description SwitchDescription [manufacturerDescription=Nicira, Inc., hardwareDescription=Open vSwitch, softwareDescription=2.17.9, serialNumber=None, datapathDescription=s1]
+2026-07-19 02:08:22.723 INFO  [n.f.c.i.OFSwitchHandshakeHandler] Clearing flow tables of 00:00:00:00:00:00:00:01 on upcoming transition to MASTER.
+2026-07-19 02:08:22.727 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 connected.
+2026-07-19 02:08:26.338 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:08:27.699 DEBUG [LogService] Processing request to: "http://127.0.0.1:8080/wm/core/controller/switches/json"
+2026-07-19 02:08:27.699 DEBUG [o.r.C.ServerRouter] Default virtual host selected
+2026-07-19 02:08:27.699 DEBUG [o.r.C.ServerRouter] Base URI: "http://127.0.0.1:8080". Remaining part: "/wm/core/controller/switches/json"
+2026-07-19 02:08:27.699 DEBUG [o.r.VirtualHost] Selected route: "" -> net.floodlightcontroller.restserver.RestApiServer$RestApplication@7862f56
+2026-07-19 02:08:27.699 DEBUG [org.restlet] Selected route: "/wm/core" -> org.restlet.routing.Router@3016fd5e
+2026-07-19 02:08:27.699 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core". New remaining part: "/controller/switches/json"
+2026-07-19 02:08:27.699 DEBUG [org.restlet] Selected route: "/controller/switches/json" -> Finder for ControllerSwitchesResource
+2026-07-19 02:08:27.699 DEBUG [org.restlet] New base URI: "http://127.0.0.1:8080/wm/core/controller/switches/json". No remaining part to match
+2026-07-19 02:08:27.702 DEBUG [org.restlet] Score of annotation "MethodAnnotationInfo [javaMethod: public java.util.Set net.floodlightcontroller.core.web.ControllerSwitchesResource.retrieve(), javaClass: class net.floodlightcontroller.core.web.ControllerSwitchesResource, restletMethod: GET, input: json, value: json, output: json, query: null]"= 0.5
+2026-07-19 02:08:27.702 DEBUG [org.restlet] Total score of variant "[application/json]"= 0.04191667
+2026-07-19 02:08:27.703 DEBUG [org.restlet] Converter selected for HashSet: JacksonConverter
+2026-07-19 02:08:27.703 INFO  [LogService] 2026-07-19	02:08:27	127.0.0.1	-	-	8080	GET	/wm/core/controller/switches/json	-	200	-	-	4	http://127.0.0.1:8080	Python-urllib/3.10	-
+2026-07-19 02:08:33.851 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 port s1-eth1 changed: DELETE
+2026-07-19 02:08:33.870 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 port s1-eth2 changed: DELETE
+2026-07-19 02:08:33.911 INFO  [n.f.c.i.OFChannelHandler] [[00:00:00:00:00:00:00:01 from 127.0.0.1:50642]] Disconnected connection
+2026-07-19 02:08:33.911 WARN  [n.f.c.i.C.s.notification] Switch 00:00:00:00:00:00:00:01 disconnected.
+2026-07-19 02:08:33.930 INFO  [n.f.d.i.Device] updateAttachmentPoint: ap [AttachmentPoint [sw=00:00:00:00:00:00:00:01, port=1, activeSince=Sun Jul 19 02:08:23 EDT 2026, lastSeen=Sun Jul 19 02:08:29 EDT 2026]]  newmap null 
+2026-07-19 02:08:33.931 INFO  [n.f.d.i.Device] updateAttachmentPoint: ap [AttachmentPoint [sw=00:00:00:00:00:00:00:01, port=2, activeSince=Sun Jul 19 02:08:23 EDT 2026, lastSeen=Sun Jul 19 02:08:28 EDT 2026]]  newmap null 
+2026-07-19 02:08:41.342 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:08:56.345 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:09:11.348 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:09:26.352 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:09:41.354 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:09:56.358 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:10:11.360 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:10:26.363 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:10:41.367 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:10:56.370 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:11:11.373 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:11:26.376 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:11:41.379 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:11:56.382 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:12:11.385 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:12:26.389 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:12:41.392 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:12:56.395 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:13:11.398 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:13:26.401 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:13:41.403 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:13:56.406 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:14:11.409 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:14:26.411 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:14:41.414 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:14:56.416 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:15:11.420 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:15:26.424 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:15:41.426 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:15:56.429 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:16:11.432 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:16:26.434 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:16:41.437 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:16:56.440 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:17:11.443 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:17:26.445 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:17:41.448 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:17:56.450 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:18:11.454 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:18:26.458 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:18:41.461 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:18:56.464 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:19:11.468 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:19:26.470 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports
+2026-07-19 02:19:41.473 INFO  [n.f.l.i.LinkDiscoveryManager] Sending LLDP packets out of all the enabled ports

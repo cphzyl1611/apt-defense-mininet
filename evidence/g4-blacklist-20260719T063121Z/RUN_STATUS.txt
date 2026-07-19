@@ -1,0 +1,32 @@
+RUN_ID=g4-blacklist-20260719T063121Z
+STATUS=post_reboot_state_c_preparation_only
+STATES_EXECUTED=none
+PRIVILEGED_STATE_C_TEST_EXECUTED=no
+
+This Run ID was generated automatically by scripts/g4_start_controller.sh
+after it detected that the previously active marker
+(g4-blacklist-20260719T055030Z) belonged to a prior boot (boot_id
+72b10cb2-92de-4c34-ac4f-48a5be9b9885) that no longer matched the current
+boot (boot_id 9b3a0d12-6fdc-4662-a379-1e3abd69bbef) -- i.e. the VM had
+rebooted since State B completed. This is the intended, verified behavior
+of fix ef56577e2efbc3c277e5351850416206c0aed642: it refused to silently
+span a reboot rather than reusing a stale Run ID.
+
+Under this Run ID, only the non-privileged State C controller preparation
+was performed and verified:
+  - controller started (PID 7374), health {"healthy":true}
+  - switch list empty pre-Mininet ([])
+  - fresco_apps/enable/ contained only readme.txt (blacklist.fre absent)
+  - no FRESCO/blacklist module-load lines in controller.log
+  - ports 6653 and 8080 listening on PID 7374
+
+The privileged Mininet State C test was deliberately NOT executed under
+this Run ID, because a reboot between State B and State C would have been
+a confounding variable in the causal record. Controller PID 7374 was then
+safely stopped (see cleanup-result.txt in this directory).
+
+This directory is retained for provenance only. It is NOT part of the
+final continuous A/B/C run and must not be merged with or treated as a
+continuation of g4-blacklist-20260719T055030Z. The authoritative A/B/C
+replication was executed under a separate, later Run ID entirely within
+one boot.

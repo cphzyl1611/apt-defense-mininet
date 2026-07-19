@@ -1,0 +1,22 @@
+RUN_ID=g4-blacklist-20260719T055030Z
+STATUS=valid_preliminary_A_B_evidence
+STATES_EXECUTED=A,B
+STATE_C_EXECUTED=no
+
+This run contains valid, independently-verified State A (baseline) and
+State B (blacklist.fre active) evidence, executed continuously under one
+boot (boot_id 72b10cb2-92de-4c34-ac4f-48a5be9b9885).
+
+Before State C could be executed under this Run ID, the host VM rebooted
+(uptime -s = 2026-07-19 02:23:52 local, after State B's test window and
+before State C preparation began). scripts/g4_start_controller.sh detected
+the boot_id mismatch and correctly refused to reuse this Run ID for State C
+(see fix ef56577e2efbc3c277e5351850416206c0aed642 and
+.g4_stale_markers.log), issuing a new Run ID instead
+(g4-blacklist-20260719T063121Z) rather than silently spanning a reboot.
+
+This directory is retained as valid preliminary A/B evidence and referenced
+in docs/g4_report.md, but it is NOT the source of the final continuous
+A/B/C causal record. The authoritative A/B/C replication was executed
+under a separate, later Run ID entirely within one boot, with no reboot
+between states.

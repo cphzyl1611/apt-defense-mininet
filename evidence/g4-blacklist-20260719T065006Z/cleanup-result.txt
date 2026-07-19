@@ -1,0 +1,11 @@
+CLEANUP_STARTED_AT_UTC=2026-07-19T06:59:24+00:00
+--- sudo mn -c (requires a real terminal; run separately if this fails) ---
+sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required
+Sending SIGTERM to controller PID 8912
+--- Port check after cleanup ---
+PORTS_STILL_BOUND=no
+--- Stale bridge check ---
+REMAINING_BRIDGES=[sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+sudo: a password is required]
+CLEANUP_FINISHED_AT_UTC=2026-07-19T06:59:27+00:00

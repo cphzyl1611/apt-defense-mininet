@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-ROOT="$HOME/apt-defense-mininet"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 SRC="$ROOT/controller/fresco-adapted"
 
 if [[ ! -f "$ROOT/.active_g4_run" ]]; then

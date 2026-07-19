@@ -6,7 +6,8 @@
 # Usage: sudo ./scripts/g4_run_baseline.sh
 set -uo pipefail
 
-ROOT="$HOME/apt-defense-mininet"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 if [[ ! -f "$ROOT/.active_g4_run" ]]; then
     echo "ERROR: no active G4 run recorded. Run g4_start_controller.sh a first."
     exit 10

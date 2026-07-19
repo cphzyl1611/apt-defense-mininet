@@ -9,7 +9,8 @@
 # Usage: g4_load_blacklist.sh <load|remove>
 set -uo pipefail
 
-ROOT="$HOME/apt-defense-mininet"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 SRC="$ROOT/controller/fresco-adapted"
 UPSTREAM="$ROOT/upstream/fresco-floodlight"
 ACTION="${1:?usage: g4_load_blacklist.sh <load|remove>}"

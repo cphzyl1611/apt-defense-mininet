@@ -6,7 +6,8 @@
 # Usage: sudo ./scripts/g4_run_block_test.sh <b|c>
 set -uo pipefail
 
-ROOT="$HOME/apt-defense-mininet"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 STATE="${1:?usage: g4_run_block_test.sh <b|c>}"
 
 if [[ "$STATE" != "b" && "$STATE" != "c" ]]; then

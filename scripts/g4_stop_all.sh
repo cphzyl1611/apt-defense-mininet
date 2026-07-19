@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-ROOT="$HOME/apt-defense-mininet"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 
 if [[ ! -f "$ROOT/.active_g4_run" ]]; then
     echo "ERROR: no active G4 run recorded."

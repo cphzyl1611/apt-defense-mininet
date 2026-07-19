@@ -40,8 +40,11 @@ Mininet 2.3.0, Open vSwitch 2.17.9.
 
 Unchanged since G1. JAR SHA-256 `de87b0fe646f18544e92de132e72334bb53071f72f07765b1f8480ac59c47550`
 identical across States A, B, and C of the authoritative run (confirmed
-directly, not assumed) -- proving the only variable that changed between
-states was the contents of `fresco_apps/enable/`, not the binary.
+directly, not assumed). The controlled intervention variable was whether
+the unmodified `blacklist.fre` application was present in
+`fresco_apps/enable/`. Controller restart procedure, controller binary,
+topology, traffic commands, switch DPID, OpenFlow version, and host boot
+environment were held constant.
 
 ## Controller startup
 
@@ -85,6 +88,26 @@ order (`application_load_state_b.log`, `controller.log`):
 `FM_flow_sourceIP` -> `FM_match_ip` -> `FM_drop_flow`, plus the
 `Loading Fresco Scripts: The name of the script is blacklist` line.
 
+## Module execution: direct evidence vs. inferred
+
+Module **loading** is directly confirmed: all three modules
+(`FM_flow_sourceIP`, `FM_match_ip`, `FM_drop_flow`) appear in
+`controller.log` in the declared graph order at controller startup, only
+while `blacklist.fre` was present in `fresco_apps/enable/`.
+
+Module **runtime execution** against test traffic -- i.e. that these
+modules actually ran per-packet during the State B ping test -- is not
+directly logged. The released implementation contains no per-packet log
+statement in `FM_match_ip` or `FM_drop_flow` (confirmed at the G4 source
+audit, `docs/g4_blacklist_audit.md`); the application is functionally
+silent per-packet by design. Runtime execution is therefore supported by
+indirect but converging evidence, not a direct log line:
+- the pre-registered source-level execution path (predicted in
+  `docs/g4_blacklist_audit.md` *before* this run);
+- the authoritative A/B/C behavioral contrast (traffic blocked only while
+  the application was loaded, and fully recovered once removed);
+- exclusion of alternative blocking mechanisms (`rule_causality_analysis.md`).
+
 ## Observable detection/block result (State B vs. A and C)
 
 | Signal | State A | State B | State C |
@@ -111,14 +134,17 @@ MISSED. That classification is deferred to formal playbook scoring.**
 
 ## Raw evidence index
 
-Authoritative run: `evidence/g4-blacklist-20260719T065006Z/` -- all 18
-required artifacts present per `evidence_manifest.txt`: `metadata.env`,
-`controller.log`, `controller.pid`, `application_source_snapshot.fre`,
-`application_audit.txt`, `floodlight_switches.json`, `ovs_state.txt`,
-`flows_state_{a,b,c}_*.txt`, `traffic_state_{a,b,c}_*.txt`,
-`controller_log_blacklist_extract.txt`, `rule_causality_analysis.md`,
-`source_diff_status.txt`, `cleanup-result.txt`, `evidence_manifest.txt`,
-plus per-state `mininet_state_*.log`, `process_list_state_*.txt`,
+Authoritative run: `evidence/g4-blacklist-20260719T065006Z/`. Verified
+directly against `scripts/g4_collect_evidence.sh`'s `REQUIRED_FILES` list
+and `evidence_manifest.txt`: exactly 18 artifacts are required, and all 18
+are marked `PRESENT` (`metadata.env`, `controller.log`, `controller.pid`,
+`application_source_snapshot.fre`, `application_audit.txt`,
+`floodlight_switches.json`, `ovs_state.txt`, `flows_state_{a,b,c}_*.txt`,
+`traffic_state_{a,b,c}_*.txt`, `controller_log_blacklist_extract.txt`,
+`rule_causality_analysis.md`, `source_diff_status.txt`,
+`cleanup-result.txt`, `evidence_manifest.txt`). Additional per-state
+runtime artifacts are retained in the same evidence directory beyond this
+required set: `mininet_state_*.log`, `process_list_state_*.txt`,
 `controller_pid_state_*.txt`, `application_status_health_state_*.json`,
 `application_load_state_*.log`, and `topology_source_snapshot.py`.
 
@@ -205,17 +231,23 @@ source-level prediction exactly; (6) every plausible alternative
 explanation -- runtime failure, absent baseline forwarding, OpenFlow
 incompatibility, manual flow rules, Firewall/StaticFlow REST substitution,
 source modification, stale evidence -- was checked against raw evidence and
-ruled out; (7) identical JAR build and identical handshake/DPID across all
-three states isolates the enabled application as the only changed
-variable; (8) all three topology runs and the final controller stop
+ruled out; (7) the controlled intervention variable was whether
+`blacklist.fre` was present in `fresco_apps/enable/`, while controller
+restart procedure, JAR build, topology, traffic commands, switch DPID,
+OpenFlow version, and host boot environment were held constant across all
+three states; (8) all three topology runs and the final controller stop
 completed cleanly with independent re-verification, not taken on the
 operator's word alone.
 
 ## Conclusions
 
 - The released FRESCO `blacklist.fre` application loads via its documented
-  mechanism and executes its documented modules without any source
-  modification.
+  mechanism without any source modification; all three of its modules are
+  directly confirmed as loaded in the declared graph order. Their runtime
+  execution against test traffic is supported by strong converging
+  evidence (pre-registered mechanism prediction, matching A/B/C behavioral
+  contrast, exclusion of alternative mechanisms) rather than a per-packet
+  execution log, since the released implementation provides none.
 - Enabling it changes observable network behavior (100% bidirectional loss)
   in a way fully attributable to its match-and-drop logic, not to any other
   tested variable.
